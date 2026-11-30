@@ -1,10 +1,83 @@
 <section class="products" id="products">
-  <div class="section-heading"><div><span class="kicker">OUR COLLECTION</span><h2>Products picked for you</h2></div><p>Reliable devices, honest prices, and the technology you need for every part of your day.</p></div>
+  <div class="section-heading">
+    <div>
+      <span class="kicker">OUR COLLECTION</span>
+      <h2>Products picked for you</h2>
+    </div>
+    <p>Reliable devices, honest prices, and the technology you need for every part of your day.</p>
+  </div>
+
+  <section class="category-section" aria-labelledby="product-categories-title">
+    <h3 id="product-categories-title">Product Categories</h3>
+    <ul class="category-list">
+      <li [class.selected]="selectedCategory === 'All Products'">All Products</li>
+      <li [class.selected]="selectedCategory === 'Electronics'">Electronics</li>
+      <li [class.selected]="selectedCategory === 'Accessories'">Accessories</li>
+    </ul>
+    @if (selectedCategory === 'All Products') {
+    <p>You selected All Products. Explore our complete collection.</p>
+    } @else if (selectedCategory === 'Electronics') {
+    <p>You selected Electronics. Explore devices for work and play.</p>
+    } @else if (selectedCategory === 'Accessories') {
+    <p>You selected Accessories. Find extras for your devices.</p>
+    }
+  </section>
+
+  <section class="order-status" aria-labelledby="order-status-title">
+    <h3 id="order-status-title">Order Status</h3>
+    @switch (orderStatus) {
+    @case ('Pending') { <p>Your order is waiting for confirmation.</p> }
+    @case ('Processing') { <p>Your order is being prepared.</p> }
+    @case ('Shipped') { <p>Your order has been shipped.</p> }
+    @case ('Delivered') { <p>Your order has been delivered.</p> }
+    @default { <p>Unknown Order Status</p> }
+    }
+  </section>
+
   <div class="product-grid">
-    <article class="product-card"><div class="product-card__image"><span class="status">{{ products[0].availability }}</span><img [src]="products[0].image" [alt]="products[0].name" /></div><div class="product-card__body"><p class="category">COMPUTERS</p><h3>{{ products[0].name }}</h3><p class="description">{{ products[0].description }}</p><div class="product-card__footer"><strong>${{ products[0].price }}</strong><button [disabled]="products[0].availability === 'Unavailable'" (click)="buyNow(products[0].name)">Buy Now</button></div></div></article>
-    <article class="product-card"><div class="product-card__image"><span class="status">{{ products[1].availability }}</span><img [src]="products[1].image" [alt]="products[1].name" /></div><div class="product-card__body"><p class="category">MOBILE</p><h3>{{ products[1].name }}</h3><p class="description">{{ products[1].description }}</p><div class="product-card__footer"><strong>${{ products[1].price }}</strong><button [disabled]="products[1].availability === 'Unavailable'" (click)="buyNow(products[1].name)">Buy Now</button></div></div></article>
-    <article class="product-card"><div class="product-card__image"><span class="status">{{ products[2].availability }}</span><img [src]="products[2].image" [alt]="products[2].name" /></div><div class="product-card__body"><p class="category">AUDIO</p><h3>{{ products[2].name }}</h3><p class="description">{{ products[2].description }}</p><div class="product-card__footer"><strong>${{ products[2].price }}</strong><button [disabled]="products[2].availability === 'Unavailable'" (click)="buyNow(products[2].name)">Buy Now</button></div></div></article>
-    <article class="product-card"><div class="product-card__image"><span class="status">{{ products[3].availability }}</span><img [src]="products[3].image" [alt]="products[3].name" /></div><div class="product-card__body"><p class="category">WEARABLES</p><h3>{{ products[3].name }}</h3><p class="description">{{ products[3].description }}</p><div class="product-card__footer"><strong>${{ products[3].price }}</strong><button [disabled]="products[3].availability === 'Unavailable'" (click)="buyNow(products[3].name)">Buy Now</button></div></div></article>
-    <article class="product-card"><div class="product-card__image"><span class="status status--out">{{ products[4].availability }}</span><img [src]="products[4].image" [alt]="products[4].name" /></div><div class="product-card__body"><p class="category">ACCESSORIES</p><h3>{{ products[4].name }}</h3><p class="description">{{ products[4].description }}</p><div class="product-card__footer"><strong>${{ products[4].price }}</strong><button [disabled]="products[4].availability === 'Unavailable'" (click)="buyNow(products[4].name)">Buy Now</button></div></div></article>
+    @for (product of products; track product.id) {
+    <article class="product-card" [ngClass]="{
+          'discount-card': product.discount > 0,
+          'available-card': product.isAvailable,
+          'unavailable-card': !product.isAvailable,
+          'premium-card': product.price > 500
+        }" [ngStyle]="{ opacity: product.isAvailable ? 1 : 0.7 }">
+      <div class="product-card__image">
+        @if (product.isAvailable) {
+        <span class="status">Available</span>
+        } @else {
+        <span class="status status--out">Out of Stock</span>
+        }
+        <img [src]="product.image" [alt]="product.name" />
+      </div>
+
+      <div class="product-card__body">
+        <p class="category">{{ product.category }}</p>
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+
+        <div class="product-badges">
+          @if (product.discount > 0) {
+          <span class="offer">Special Offer ({{ product.discount }}%)</span>
+          } @else {
+          <span>No Discount</span>
+          }
+          @if (product.price > 500) {
+          <span class="premium">Premium Product</span>
+          }
+        </div>
+
+        <div class="product-card__footer">
+          <strong [ngStyle]="{
+              color: product.discount > 0 ? 'red' : 'black',
+              'font-size.px': product.price > 500 ? 30 : 24
+            }">{{ product.price }} JD</strong>
+          @if (product.isAvailable) {
+          <button type="button" (click)="buyNow(product.name)">Buy Now</button>
+          }
+        </div>
+      </div>
+    </article>
+    }
   </div>
 </section>
