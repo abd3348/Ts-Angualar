@@ -1,0 +1,28 @@
+<h1>Products</h1>
+
+<div class="products-grid">
+  @for (product of products; track product.id) {
+    <article class="product-card">
+      <img [src]="product.image" [alt]="product.name">
+
+      <p class="category">{{ product.category }}</p>
+      <h2>{{ product.name }}</h2>
+      <p class="price">{{ product.price | currency }}</p>
+
+      <span class="stock" [ngClass]="product.available ? 'in-stock' : 'out-of-stock'">
+        {{ product.available ? 'Available' : 'Out of Stock' }}
+      </span>
+
+      @if (product.discount > 0) {
+        <div class="discount">
+          <span>Discount: {{ product.discount }}%</span>
+          <div class="discount-track" aria-hidden="true">
+            <div class="discount-fill" [ngStyle]="{ 'width.%': product.discount }"></div>
+          </div>
+        </div>
+      }
+
+      <a class="details-link" [routerLink]="['/products', product.id]">View Details</a>
+    </article>
+  }
+</div>

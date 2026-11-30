@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f7fb;
+  color: #172033;
+  font-family: system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: #101c34;
+  box-shadow: 0 4px 16px #101c3426;
+}
+
+.brand {
+  margin-inline-end: auto;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+nav a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  color: #dae5f7;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+nav a:hover {
+  background: #243654;
+  color: #ffffff;
+}
+
+nav a.active {
+  background: #b9d7ff;
+  color: #102547;
+}
+
+nav a:focus-visible {
+  outline: 2px solid #b9d7ff;
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+}
