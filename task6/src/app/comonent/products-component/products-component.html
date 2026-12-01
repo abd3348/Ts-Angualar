@@ -1,0 +1,21 @@
+<h1>All products</h1>
+
+@for (p of products; track p.id) {
+  <div class="product-card">
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.description }}</p>
+    <p>Price: {{ p.price }}</p>
+
+    @if (p.isAvailable) {
+      <p>Available</p>
+    } @else {
+      <p>Out of stock</p>
+    }
+
+    @if (p.discount > 0) {
+      <p>Discount: {{ p.discount }}%</p>
+    }
+    <button (click)="deleteProduct(p.id)">Delete</button>
+    <button [routerLink]="['/products', p.id]">Details</button>
+  </div>
+}

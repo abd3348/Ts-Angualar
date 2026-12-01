@@ -1,0 +1,16 @@
+<section class="overview-banner" aria-labelledby="overview-title">
+  <h2 id="overview-title">ElectroShop Overview</h2>
+  <p>{{ totalProducts }} Total Products | {{ availableProducts }} Available Products</p>
+</section>
+
+<section>
+  <h2>Featured Products</h2>
+
+  @for (p of featuredProducts; track p.id) {
+    <div class="product-card">
+      <h3>{{ p.name }}</h3>
+      <p>Price: {{ p.price }}</p>
+      <a [routerLink]="['/products', p.id]">View Details</a>
+    </div>
+  }
+</section>
